@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Library Resource Desk · Experiment 2 (Constraints &amp; JSON Persistence)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">LD</span>
+      <span>
+        <b>Library Resource Desk</b>
+        <small>Central Library · Experiment 2 · Source of Truth (submissions.json)</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <span class="status-pill"><i></i> submissions.json Active</span>
+      <a class="btn btn-light" href="../Exp1/index.html" target="_blank">Exp 1 Design ↗</a>
+      <a class="btn btn-light" href="http://localhost:3003" target="_blank">Open Exp 3 ↗</a>
+      <a class="btn btn-primary" href="http://localhost:3004" target="_blank">Open Exp 4 (Update Counter) ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">EXPERIMENT 02 · CIRCULATION CONSTRAINTS &amp; JSON PERSISTENCE</span>
+        <h1>Issue a book.<br><em>Trust the rules.</em></h1>
+        <p>
+          Experiment 1 was the static desk design. This experiment adds the <b>constraint layer in JavaScript</b>:
+          every field is checked against the circulation rule sheet before the design is accepted, and only accepted
+          designs are written to <code>submissions.json</code> through the Express.js API.
+        </p>
+        <div class="hero-tags">
+          <span>● Rule sheet from /api/rules</span>
+          <span>✎ Constraint check before save</span>
+          <span>⬡ Live shelf occupancy map</span>
+          <span>≡ 12 seeded loan records</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div>
+          <span class="eyebrow" style="color:#f0d9a8;">CONSTRAINT LAYER</span>
+          <h3>Circulation Rule Sheet</h3>
+          <ul class="rule-list">
+            <li>Accession number must match <code>ACC-20451</code></li>
+            <li>Member id must match <code>MEM-3301</code></li>
+            <li>Shelf code must match <code>CS-A-12</code></li>
+            <li>Loan window is 1 to 30 days</li>
+            <li>Maximum 3 active loans per member</li>
+            <li>Fine is capped at ₹200 per loan</li>
+          </ul>
+        </div>
+        <div style="font-size:12px; color:#d6e5e4; border-top:1px solid rgba(255,255,255,0.18); padding-top:14px;">
+          Port: <b>3002</b> &nbsp;|&nbsp; Saved to: <code>submissions.json</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <article class="metric">
+        <div class="metric-icon">▤</div>
+        <div>
+          <small>Active Loans</small>
+          <strong id="kpiActive">0</strong>
+          <span>Currently on the member's account</span>
+        </div>
+      </article>
+      <article class="metric">
+        <div class="metric-icon">!</div>
+        <div>
+          <small>Overdue</small>
+          <strong id="kpiOverdue">0</strong>
+          <span>Past the due date</span>
+        </div>
+      </article>
+      <article class="metric">
+        <div class="metric-icon">⑂</div>
+        <div>
+          <small>Members Served</small>
+          <strong id="kpiMembers">0</strong>
+          <span>Distinct member ids</span>
+        </div>
+      </article>
+      <article class="metric">
+        <div class="metric-icon">₹</div>
+        <div>
+          <small>Outstanding Fines</small>
+          <strong id="kpiFine">0</strong>
+          <span>Across all open loans</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">COUNTER 1 · CIRCULATION DESK</span>
+          <h2 id="formHeading">Issue a Book at the Desk</h2>
+          <p id="formSub">Every field below is validated in JavaScript before the record is accepted.</p>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <form id="issueForm" class="panel" novalidate>
+          <div class="panel-head">
+            <div>
+              <h3 id="panelTitle">New Circulation Record</h3>
+              <p>Rejected designs never reach submissions.json.</p>
+            </div>
+            <span id="modeBadge" class="pill-status ok">Mode: Create</span>
+          </div>
+
+          <input type="hidden" id="issueId">
+
+          <div class="form-grid">
+            <label class="span-full" data-field="bookTitle">
+              Book Title *
+              <input id="bookTitle" data-field="bookTitle" placeholder="e.g. Introduction to Algorithms" autocomplete="off">
+              <span class="error-text" data-error="bookTitle"></span>
+            </label>
+
+            <label data-field="author">
+              Author *
+              <input id="author" data-field="author" placeholder="e.g. Thomas H. Cormen" autocomplete="off">
+              <span class="error-text" data-error="author"></span>
+            </label>
+
+            <label data-field="accessionNo">
+              Accession No *
+              <input id="accessionNo" data-field="accessionNo" placeholder="ACC-20451" autocomplete="off">
+              <span class="error-text" data-error="accessionNo"></span>
+            </label>
+
+            <label data-field="category">
+              Category *
+              <select id="category" data-field="category">
+                <option value="">Select a category</option>
+              </select>
+              <span class="error-text" data-error="category"></span>
+            </label>
+
+            <label data-field="shelfCode">
+              Shelf Code *
+              <input id="shelfCode" data-field="shelfCode" placeholder="CS-A-12" autocomplete="off">
+              <span class="error-text" data-error="shelfCode"></span>
+            </label>
+
+            <label data-field="memberName">
+              Member Name *
+              <input id="memberName" data-field="memberName" placeholder="e.g. Ananya Das" autocomplete="off">
+              <span class="error-text" data-error="memberName"></span>
+            </label>
+
+            <label data-field="memberId">
+              Member ID *
+              <input id="memberId" data-field="memberId" placeholder="MEM-3301" autocomplete="off">
+              <span class="error-text" data-error="memberId"></span>
+            </label>
+
+            <label data-field="memberType">
+              Member Type *
+              <select id="memberType" data-field="memberType">
+                <option value="">Select member type</option>
+              </select>
+              <span class="error-text" data-error="memberType"></span>
+            </label>
+
+            <label data-field="issueDate">
+              Issue Date *
+              <input id="issueDate" data-field="issueDate" type="date">
+              <span class="error-text" data-error="issueDate"></span>
+            </label>
+
+            <label data-field="dueDate">
+              Due Date *
+              <input id="dueDate" data-field="dueDate" type="date">
+              <span class="error-text" data-error="dueDate"></span>
+            </label>
+
+            <label data-field="returnedDate">
+              Returned Date
+              <input id="returnedDate" data-field="returnedDate" type="date">
+              <span class="error-text" data-error="returnedDate"></span>
+            </label>
+
+            <label data-field="finePerDay">
+              Fine Per Day (₹) *
+              <input id="finePerDay" data-field="finePerDay" type="number" min="0" max="50" value="5">
+              <span class="error-text" data-error="finePerDay"></span>
+            </label>
+
+            <label data-field="status">
+              Status *
+              <select id="status" data-field="status">
+                <option value="">Select a status</option>
+              </select>
+              <span class="error-text" data-error="status"></span>
+            </label>
+
+            <label class="span-full" data-field="remarks">
+              Remarks
+              <input id="remarks" data-field="remarks" placeholder="e.g. Reference copy, one renewal left" autocomplete="off">
+              <span class="error-text" data-error="remarks"></span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="submitBtn">＋ Accept &amp; Save to JSON</button>
+            <button class="btn btn-light" type="button" id="resetBtn">Reset Form</button>
+          </div>
+        </form>
+
+        <aside class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Shelf Occupancy Map</h3>
+              <p>Live view of the bays, drawn from the accepted designs in submissions.json.</p>
+            </div>
+          </div>
+
+          <div class="shelf-box">
+            <div class="shelf-header">
+              <strong id="shelfTitle">CENTRAL STACKS · ALL BAYS</strong>
+              <span id="shelfAreaLabel">12 of 24 slots occupied</span>
+            </div>
+
+            <svg id="shelfSvg" class="shelf-svg" viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg"></svg>
+
+            <div class="shelf-chips">
+              <div class="shelf-chip">
+                <span>On Loan</span>
+                <strong id="chipLoans">0</strong>
+              </div>
+              <div class="shelf-chip">
+                <span>Overdue</span>
+                <strong id="chipOverdue">0</strong>
+              </div>
+              <div class="shelf-chip">
+                <span>Returned</span>
+                <strong id="chipReturned">0</strong>
+              </div>
+              <div class="shelf-chip">
+                <span>Free Slots</span>
+                <strong id="chipFree">0</strong>
+              </div>
+            </div>
+
+            <div class="shelf-legend">
+              <span><i style="background:#38bdf8;"></i>On Loan</span>
+              <span><i style="background:#f59e0b;"></i>Overdue</span>
+              <span><i style="background:#34d399;"></i>Returned</span>
+              <span><i style="background:#3a5560;"></i>Free Slot</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="table-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">SUBMISSIONS.JSON · COMPLETE DATASET</span>
+          <h2>All Circulation Records</h2>
+          <p>Click <b>Edit</b> on any row to load that loan back into the form and update it.</p>
+        </div>
+        <div class="table-controls">
+          <input id="searchBox" class="search-input" placeholder="Search title, member, shelf, ID...">
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span><b>Library Resource Desk</b> · Experiment 2 · owns <code>submissions.json</code></span>
+      <span id="syncLabel">Ready</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

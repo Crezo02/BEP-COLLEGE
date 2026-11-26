@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Library Resource Desk · Experiment 1 (Static HTML &amp; CSS Design)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">LD</span>
+      <span>
+        <b>Library Resource Desk</b>
+        <small>Central Library · Experiment 1 · Static design (HTML &amp; CSS only)</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <span class="status-pill"><i></i> Design Preview</span>
+      <a class="btn btn-light" href="http://localhost:3002" target="_blank">Open Exp 2 ↗</a>
+      <a class="btn btn-light" href="http://localhost:3003" target="_blank">Open Exp 3 ↗</a>
+      <a class="btn btn-primary" href="http://localhost:3004" target="_blank">Open Exp 4 (Update Counter) ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">EXPERIMENT 01 · STATIC DESIGN WITH HTML &amp; CSS</span>
+        <h1>The circulation desk,<br><em>before the logic.</em></h1>
+        <p>
+          Experiment 1 is the interface only: the layout of the Library Resource Management desk built with plain
+          <b>HTML</b> and <b>CSS</b> — header, live-style metric cards, the issue counter form with browser-native
+          constraint attributes, the shelf occupancy map and the circulation table. No JavaScript runs on this page.
+        </p>
+        <div class="hero-tags">
+          <span>● HTML5 semantic layout</span>
+          <span>✎ Constraint attributes (required, pattern, min, max)</span>
+          <span>⬡ Shelf occupancy map</span>
+          <span>≡ Sample circulation records</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div>
+          <span class="eyebrow" style="color:#f0d9a8;">WHAT THIS EXPERIMENT DELIVERS</span>
+          <h3>Design First, Behaviour Later</h3>
+          <ul class="rule-list">
+            <li>Desk layout, typography and colour system in CSS</li>
+            <li>Field constraints declared with HTML attributes</li>
+            <li>Static shelf map drawn with inline SVG</li>
+            <li>Rows prepared for the JSON dataset of Experiment 2</li>
+          </ul>
+        </div>
+        <div style="font-size:12px; color:#d6e5e4; border-top:1px solid rgba(255,255,255,0.18); padding-top:14px;">
+          No server needed &nbsp;|&nbsp; Next: <b>Experiment 2</b> adds the JavaScript constraint layer
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <article class="metric">
+        <div class="metric-icon">▤</div>
+        <div>
+          <small>Active Loans</small>
+          <strong>9</strong>
+          <span>Currently on the member's account</span>
+        </div>
+      </article>
+      <article class="metric">
+        <div class="metric-icon">!</div>
+        <div>
+          <small>Overdue</small>
+          <strong>3</strong>
+          <span>Past the due date</span>
+        </div>
+      </article>
+      <article class="metric">
+        <div class="metric-icon">⑂</div>
+        <div>
+          <small>Members Served</small>
+          <strong>11</strong>
+          <span>Distinct member ids</span>
+        </div>
+      </article>
+      <article class="metric">
+        <div class="metric-icon">₹</div>
+        <div>
+          <small>Outstanding Fines</small>
+          <strong>₹55</strong>
+          <span>Across all open loans</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">COUNTER 1 · CIRCULATION DESK</span>
+          <h2>Issue a Book at the Desk</h2>
+          <p>The browser checks the constraint attributes below; the rule sheet itself is applied in Experiment 2.</p>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <form class="panel" action="#top" method="get">
+          <div class="panel-head">
+            <div>
+              <h3>New Circulation Record</h3>
+              <p>Static preview — saving to JSON arrives in Experiment 2.</p>
+            </div>
+            <span class="pill-status ok">Mode: Create</span>
+          </div>
+
+          <div class="form-grid">
+            <label class="span-full">
+              Book Title *
+              <input name="bookTitle" placeholder="e.g. Introduction to Algorithms" required minlength="3" maxlength="120">
+            </label>
+
+            <label>
+              Author *
+              <input name="author" placeholder="e.g. Thomas H. Cormen" required minlength="2" maxlength="80">
+            </label>
+
+            <label>
+              Accession No *
+              <input name="accessionNo" placeholder="ACC-20451" required pattern="ACC-[0-9]{5}">
+            </label>
+
+            <label>
+              Category *
+              <select name="category" required>
+                <option value="">Select a category</option>
+                <option>Computer Science</option>
+                <option>Engineering</option>
+                <option>General</option>
+                <option>Literature</option>
+                <option>Reference</option>
+                <option>Management</option>
+              </select>
+            </label>
+
+            <label>
+              Shelf Code *
+              <input name="shelfCode" placeholder="CS-A-12" required pattern="[A-Z]{2}-[A-Z]-[0-9]{1,2}">
+            </label>
+
+            <label>
+              Member Name *
+              <input name="memberName" placeholder="e.g. Ananya Das" required minlength="3" maxlength="60">
+            </label>
+
+            <label>
+              Member ID *
+              <input name="memberId" placeholder="MEM-3301" required pattern="MEM-[0-9]{4}">
+            </label>
+
+            <label>
+              Member Type *
+              <select name="memberType" required>
+                <option value="">Select member type</option>
+                <option>Student</option>
+                <option>Faculty</option>
+                <option>Staff</option>
+                <option>External</option>
+              </select>
+            </label>
+
+            <label>
+              Issue Date *
+              <input name="issueDate" type="date" required>
+            </label>
+
+            <label>
+              Due Date *
+              <input name="dueDate" type="date" required>
+            </label>
+
+            <label>
+              Returned Date
+              <input name="returnedDate" type="date">
+            </label>
+
+            <label>
+              Fine Per Day (₹) *
+              <input name="finePerDay" type="number" min="0" max="50" value="5" required>
+            </label>
+
+            <label>
+              Status *
+              <select name="status" required>
+                <option value="">Select a status</option>
+                <option>Issued</option>
+                <option>Returned</option>
+                <option>Overdue</option>
+                <option>Pending</option>
+              </select>
+            </label>
+
+            <label class="span-full">
+              Remarks
+              <input name="remarks" placeholder="e.g. Reference copy, one renewal left" maxlength="200">
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">＋ Accept &amp; Save (Exp 2)</button>
+            <button class="btn btn-light" type="reset">Reset Form</button>
+          </div>
+        </form>
+
+        <aside class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Shelf Occupancy Map</h3>
+              <p>Bays of the central stacks with the occupied slots of the sample dataset.</p>
+            </div>
+          </div>
+
+          <div class="shelf-box">
+            <div class="shelf-header">
+              <strong>CENTRAL STACKS · ALL BAYS</strong>
+              <span>10 of 24 slots occupied</span>
+            </div>
+
+            <svg class="shelf-svg" viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg"><text x="4" y="32" fill="#7fd1c4" font-size="12" font-weight="700" font-family="Space Grotesk, sans-serif">CS</text><text x="4" y="47" fill="#7e9b9b" font-size="9.5" font-family="DM Sans, sans-serif">Computer Science</text><rect x="96" y="18" width="452" height="38" rx="6" fill="#132830" stroke="#274450" stroke-width="1"/><rect x="104.0" y="24" width="103.0" height="26" rx="4" fill="#f59e0b" fill-opacity="0.28" stroke="#f59e0b" stroke-width="1.2"/><text x="155.5" y="41" fill="#f59e0b" font-size="9" font-weight="700" text-anchor="middle" font-family="DM Sans, sans-serif">ACC-20451</text><rect x="215.0" y="24" width="103.0" height="26" rx="4" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.2"/><text x="266.5" y="41" fill="#38bdf8" font-size="9" font-weight="700" text-anchor="middle" font-family="DM Sans, sans-serif">ACC-20773</text><rect x="326.0" y="24" width="103.0" height="26" rx="4" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.2"/><text x="377.5" y="41" fill="#38bdf8" font-size="9" font-weight="700" text-anchor="middle" font-family="DM Sans, sans-serif">ACC-20877</text><rect x="437.0" y="24" width="103.0" height="26" rx="4" fill="#22383f" fill-opacity="1" stroke="#2d4a54" stroke-width="1.2"/><text x="4" y="86" fill="#7fd1c4" font-size="12" font-weight="700" font-family="Space Grotesk, sans-serif">EN</text><text x="4" y="101" fill="#7e9b9b" font-size="9.5" font-family="DM Sans, sans-serif">Engineering</text><rect x="96" y="72" width="452" height="38" rx="6" fill="#132830" stroke="#274450" stroke-width="1"/><rect x="104.0" y="78" width="103.0" height="26" rx="4" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.2"/><text x="155.5" y="95" fill="#38bdf8" font-size="9" font-weight="700" text-anchor="middle" font-family="DM Sans, sans-serif">ACC-19042</text><rect x="215.0" y="78" width="103.0" height="26" rx="4" fill="#22383f" fill-opacity="1" stroke="#2d4a54" stroke-width="1.2"/><rect x="326.0" y="78" width="103.0" height="26" rx="4" fill="#22383f" fill-opacity="1" stroke="#2d4a54" stroke-width="1.2"/><rect x="437.0" y="78" width="103.0" height="26" rx="4" fill="#22383f" fill-opacity="1" stroke="#2d4a54" stroke-width="1.2"/><text x="4" y="140" fill="#7fd1c4" font-size="12" font-weight="700" font-family="Space Grotesk, sans-serif">GN</text><text x="4" y="155" fill="#7e9b9b" font-size="9.5" font-family="DM Sans, sans-serif">General</text><rect x="96" y="126" width="452" height="38" rx="6" fill="#132830" stroke="#274450" stroke-width="1"/><rect x="104.0" y="132" width="103.0" height="26" rx="4" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.2"/><text x="155.5" y="149" fill="#38bdf8" font-size="9" font-weight="700" text-anchor="middle" font-family="DM Sans, sans-serif">ACC-21844</text><rect x="215.0" y="132" width="103.0" height="26" rx="4" fill="#22383f" fill-opacity="1" stroke="#2d4a54" stroke-width="1.2"/><rect x="326.0" y="132" width="103.0" height="26" rx="4" fill="#22383f" fill-opacity="1" stroke="#2d4a54" stroke-width="1.2"/><rect x="437.0" y="132" width="103.0" height="26" rx="4" fill="#22383f" fill-opacity="1" stroke="#2d4a54" stroke-width="1.2"/><text x="4" y="194" fill="#7fd1c4" font-size="12" font-weight="700" font-family="Space Grotesk, sans-serif">LT</text><text x="4" y="209" fill="#7e9b9b" font-size="9.5" font-family="DM Sans, sans-serif">Literature</text><rect x="96" y="180" width="452" height="38" rx="6" fill="#132830" stroke="#274450" stroke-width="1"/><rect x="104.0" y="186" width="103.0" height="26" rx="4" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.2"/><text x="155.5" y="203" fill="#38bdf8" font-size="9" font-weight="700" text-anchor="middle" font-family="DM Sans, sans-serif">ACC-21590</text><rect x="215.0" y="186" width="103.0" height="26" rx="4" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.2"/><text x="266.5" y="203" fill="#38bdf8" font-size="9" font-weight="700" text-anchor="middle" font-family="DM Sans, sans-serif">ACC-21677</text><rect x="326.0" y="186" width="103.0" height="26" rx="4" fill="#22383f" fill-opacity="1" stroke="#2d4a54" stroke-width="1.2"/><rect x="437.0" y="186" width="103.0" height="26" rx="4" fill="#22383f" fill-opacity="1" stroke="#2d4a54" stroke-width="1.2"/><text x="4" y="248" fill="#7fd1c4" font-size="12" font-weight="700" font-family="Space Grotesk, sans-serif">RE</text><text x="4" y="263" fill="#7e9b9b" font-size="9.5" font-family="DM Sans, sans-serif">Reference</text><rect x="96" y="234" width="452" height="38" rx="6" fill="#132830" stroke="#274450" stroke-width="1"/><rect x="104.0" y="240" width="103.0" height="26" rx="4" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.2"/><text x="155.5" y="257" fill="#38bdf8" font-size="9" font-weight="700" text-anchor="middle" font-family="DM Sans, sans-serif">ACC-20105</text><rect x="215.0" y="240" width="103.0" height="26" rx="4" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.2"/><text x="266.5" y="257" fill="#38bdf8" font-size="9" font-weight="700" text-anchor="middle" font-family="DM Sans, sans-serif">ACC-19001</text><rect x="326.0" y="240" width="103.0" height="26" rx="4" fill="#22383f" fill-opacity="1" stroke="#2d4a54" stroke-width="1.2"/><rect x="437.0" y="240" width="103.0" height="26" rx="4" fill="#22383f" fill-opacity="1" stroke="#2d4a54" stroke-width="1.2"/><text x="4" y="302" fill="#7fd1c4" font-size="12" font-weight="700" font-family="Space Grotesk, sans-serif">MG</text><text x="4" y="317" fill="#7e9b9b" font-size="9.5" font-family="DM Sans, sans-serif">Management</text><rect x="96" y="288" width="452" height="38" rx="6" fill="#132830" stroke="#274450" stroke-width="1"/><rect x="104.0" y="294" width="103.0" height="26" rx="4" fill="#f59e0b" fill-opacity="0.28" stroke="#f59e0b" stroke-width="1.2"/><text x="155.5" y="311" fill="#f59e0b" font-size="9" font-weight="700" text-anchor="middle" font-family="DM Sans, sans-serif">ACC-21290</text><rect x="215.0" y="294" width="103.0" height="26" rx="4" fill="#22383f" fill-opacity="1" stroke="#2d4a54" stroke-width="1.2"/><rect x="326.0" y="294" width="103.0" height="26" rx="4" fill="#22383f" fill-opacity="1" stroke="#2d4a54" stroke-width="1.2"/><rect x="437.0" y="294" width="103.0" height="26" rx="4" fill="#22383f" fill-opacity="1" stroke="#2d4a54" stroke-width="1.2"/><rect x="96" y="346" width="452" height="26" rx="5" fill="#1d4e56" stroke="#2f7d80" stroke-width="1"/><text x="322" y="363" fill="#bfe6e1" font-size="10" font-weight="800" text-anchor="middle" letter-spacing="1.5" font-family="DM Sans, sans-serif">CIRCULATION COUNTER · 24 STACK SLOTS</text></svg>
+
+            <div class="shelf-chips">
+              <div class="shelf-chip">
+                <span>On Loan</span>
+                <strong>8</strong>
+              </div>
+              <div class="shelf-chip">
+                <span>Overdue</span>
+                <strong>2</strong>
+              </div>
+              <div class="shelf-chip">
+                <span>Returned</span>
+                <strong>0</strong>
+              </div>
+              <div class="shelf-chip">
+                <span>Free Slots</span>
+                <strong>14</strong>
+              </div>
+            </div>
+
+            <div class="shelf-legend">
+              <span><i style="background:#38bdf8;"></i>On Loan</span>
+              <span><i style="background:#f59e0b;"></i>Overdue</span>
+              <span><i style="background:#34d399;"></i>Returned</span>
+              <span><i style="background:#3a5560;"></i>Free Slot</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="table-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">SAMPLE DATASET · PREPARED FOR submissions.json</span>
+          <h2>All Circulation Records</h2>
+          <p>Static rows in this experiment; Experiment 2 renders the same table from the JSON file.</p>
+        </div>
+        <div class="table-controls">
+          <input class="search-input" placeholder="Search is added in Exp 2">
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Loan ID</th><th>Book</th><th>Author</th><th>Accession</th><th>Shelf</th>
+              <th>Member</th><th>Type</th><th>Issued</th><th>Due</th><th>Status</th><th>Fine</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>LD-1001</b></td><td>Introduction to Algorithms</td><td>Thomas H. Cormen</td>
+              <td>ACC-20451</td><td>CS-A-12</td><td>Ananya Das <small style="color:var(--muted)">MEM-3301</small></td>
+              <td>Student</td><td>2026-11-10</td><td>2026-11-24</td>
+              <td><span class="pill-status bad">Overdue</span></td><td>₹10</td>
+              <td><span class="tiny-btn">✎ Edit</span></td>
+            </tr>
+            <tr>
+              <td><b>LD-1002</b></td><td>Clean Code</td><td>Robert C. Martin</td>
+              <td>ACC-20773</td><td>CS-B-04</td><td>Meera Iyer <small style="color:var(--muted)">MEM-3188</small></td>
+              <td>Student</td><td>2026-11-12</td><td>2026-11-26</td>
+              <td><span class="pill-status ok">Issued</span></td><td>—</td>
+              <td><span class="tiny-btn">✎ Edit</span></td>
+            </tr>
+            <tr>
+              <td><b>LD-1003</b></td><td>Engineering Physics</td><td>H. C. Verma</td>
+              <td>ACC-19042</td><td>EN-A-07</td><td>Dr. Karthik Menon <small style="color:var(--muted)">MEM-1102</small></td>
+              <td>Faculty</td><td>2026-11-08</td><td>2026-12-08</td>
+              <td><span class="pill-status ok">Issued</span></td><td>—</td>
+              <td><span class="tiny-btn">✎ Edit</span></td>
+            </tr>
+            <tr>
+              <td><b>LD-1005</b></td><td>Database Management Systems</td><td>Raghu Ramakrishnan</td>
+              <td>ACC-20318</td><td>CS-A-05</td><td>Priya Nair <small style="color:var(--muted)">MEM-3390</small></td>
+              <td>Student</td><td>2026-11-06</td><td>2026-11-20</td>
+              <td><span class="pill-status bad">Overdue</span></td><td>₹30</td>
+              <td><span class="tiny-btn">✎ Edit</span></td>
+            </tr>
+            <tr>
+              <td><b>LD-1009</b></td><td>Project Management Professional Guide</td><td>Joseph Gray</td>
+              <td>ACC-21290</td><td>MG-C-06</td><td>Lakshmi Murthy <small style="color:var(--muted)">MEM-1207</small></td>
+              <td>Staff</td><td>2026-11-09</td><td>2026-11-23</td>
+              <td><span class="pill-status bad">Overdue</span></td><td>₹15</td>
+              <td><span class="tiny-btn">✎ Edit</span></td>
+            </tr>
+            <tr>
+              <td><b>LD-1010</b></td><td>Digital Design and Computer Architecture</td><td>Harris &amp; Harris</td>
+              <td>ACC-20641</td><td>EN-B-11</td><td>Nisha Bhatt <small style="color:var(--muted)">MEM-3356</small></td>
+              <td>Student</td><td>2026-11-20</td><td>2026-12-04</td>
+              <td><span class="pill-status ok">Issued</span></td><td>—</td>
+              <td><span class="tiny-btn">✎ Edit</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span><b>Library Resource Desk</b> · Experiment 1 · static HTML &amp; CSS design</span>
+      <span>Backend Programming (23CSEDE11)</span>
+    </footer>
+  </main>
+</body>
+</html>

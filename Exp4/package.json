@@ -1,0 +1,25 @@
+{
+  "name": "library-resource-desk-exp4",
+  "version": "1.0.0",
+  "description": "Backend Programming - Experiment 4: React client that counts how many times a member updated their loan",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "client:install": "npm --prefix client install",
+    "client:dev": "npm --prefix client run dev",
+    "client:build": "npm --prefix client run build"
+  },
+  "keywords": [
+    "backend-programming",
+    "react",
+    "express",
+    "library",
+    "update-count"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

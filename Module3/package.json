@@ -1,0 +1,18 @@
+{
+  "name": "module3-express-college-office",
+  "version": "1.0.0",
+  "description": "Module 3 - Express.js: welcome route, request logging, students/courses routers and JSON 404 fallback",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "keywords": [
+    "express",
+    "backend-programming",
+    "23CSEDE11"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

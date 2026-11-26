@@ -1,0 +1,21 @@
+{
+  "name": "library-resource-desk-exp2",
+  "version": "1.0.0",
+  "description": "Backend Programming - Experiment 2: circulation constraints in JavaScript with accepted designs saved to submissions.json",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "backend-programming",
+    "library",
+    "validation",
+    "json"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

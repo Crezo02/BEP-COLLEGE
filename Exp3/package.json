@@ -1,0 +1,22 @@
+{
+  "name": "library-resource-desk-exp3",
+  "version": "1.0.0",
+  "description": "Backend Programming - Experiment 3: Express.js update, alter and delete over the Experiment 2 JSON dataset",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "backend-programming",
+    "express",
+    "library",
+    "crud",
+    "alter"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

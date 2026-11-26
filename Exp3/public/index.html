@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Library Resource Desk · Experiment 3 (Update, Alter &amp; Delete)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">LD</span>
+      <span>
+        <b>Library Resource Desk</b>
+        <small>Central Library · Experiment 3 · Express.js update, alter &amp; delete</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <span class="status-pill"><i></i> Linked to ../Exp2/submissions.json</span>
+      <a class="btn btn-light" href="../Exp1/index.html" target="_blank">Exp 1 Design ↗</a>
+      <a class="btn btn-light" href="http://localhost:3002" target="_blank">← Exp 2</a>
+      <a class="btn btn-primary" href="http://localhost:3004" target="_blank">Open Exp 4 ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">EXPERIMENT 03 · EXPRESS.JS UPDATE, ALTER &amp; DELETE</span>
+        <h1>One dataset,<br><em>three operations.</em></h1>
+        <p>
+          This Express.js console reads the dataset created by Experiment 2 from <code>../Exp2/submissions.json</code>.
+          An <b>update</b> rewrites the record inside that file, an <b>alter</b> appends a brand new JSON attribute and is
+          logged in <code>../Exp3/alter.json</code>, and a <b>delete</b> removes the record from both JSON files.
+        </p>
+        <div class="hero-tags">
+          <span>● PUT /api/records/:id → submissions.json</span>
+          <span>✎ POST /api/alter → alter.json</span>
+          <span>✕ DELETE /api/records/:id → both files</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div>
+          <span class="eyebrow" style="color:#f0d9a8;">FILE OWNERSHIP</span>
+          <h3>Where every write lands</h3>
+          <ul class="rule-list">
+            <li><code>Exp2/submissions.json</code> holds the live circulation records</li>
+            <li><code>Exp3/alter.json</code> holds the alter and operation log</li>
+            <li>Deleting a loan purges it from both files</li>
+          </ul>
+        </div>
+        <div style="font-size:12px; color:#d6e5e4; border-top:1px solid rgba(255,255,255,0.18); padding-top:14px;">
+          Port: <b>3003</b> &nbsp;|&nbsp; Dataset: <code>../Exp2/submissions.json</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <article class="metric">
+        <div class="metric-icon">▤</div>
+        <div>
+          <small>Records Live</small>
+          <strong id="kpiRecords">0</strong>
+          <span>Rows in submissions.json</span>
+        </div>
+      </article>
+      <article class="metric">
+        <div class="metric-icon">↻</div>
+        <div>
+          <small>Update Ops</small>
+          <strong id="kpiUpdates">0</strong>
+          <span>Logged in alter.json</span>
+        </div>
+      </article>
+      <article class="metric">
+        <div class="metric-icon">✎</div>
+        <div>
+          <small>Alter Ops</small>
+          <strong id="kpiAlters">0</strong>
+          <span>New attributes added</span>
+        </div>
+      </article>
+      <article class="metric">
+        <div class="metric-icon">✕</div>
+        <div>
+          <small>Delete Ops</small>
+          <strong id="kpiDeletes">0</strong>
+          <span>Removed from both files</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">OPERATION DESK</span>
+          <h2>Apply an operation to a circulation record</h2>
+          <p>Pick a record, then update its fields, alter its JSON shape, or delete it entirely.</p>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <form id="updateForm" class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Update a Record</h3>
+              <p>Writes straight into <code>Exp2/submissions.json</code>.</p>
+            </div>
+            <select id="recordPicker" style="width: 230px"></select>
+          </div>
+
+          <div id="updateFields" class="form-grid"></div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="updateBtn" disabled>✓ Update in submissions.json</button>
+            <button class="btn btn-light" type="button" id="updateResetBtn">Reset Fields</button>
+          </div>
+        </form>
+
+        <aside class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Alter the JSON Shape</h3>
+              <p>Adds a new attribute and logs the change in <code>alter.json</code>.</p>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: 14px;">
+            <label>
+              Target Record *
+              <select id="alterPicker"></select>
+            </label>
+
+            <label>
+              New Attribute Key *
+              <input id="alterKey" placeholder="e.g. shelfTier" autocomplete="off">
+              <span class="hint">Letters, digits and underscores only · max 32 characters</span>
+            </label>
+
+            <label>
+              Attribute Value *
+              <input id="alterValue" placeholder="e.g. Gold" autocomplete="off">
+              <span class="hint">Reserved keys issueId, updatedAt and totalFine are rejected</span>
+            </label>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="button" id="alterBtn">✎ Alter &amp; Log</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="table-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">SUBMISSIONS.JSON · LIVE DATASET</span>
+          <h2>All Circulation Records</h2>
+          <p>Every row can be updated, altered or deleted from this table.</p>
+        </div>
+        <div class="table-controls">
+          <input id="searchBox" class="search-input" placeholder="Search title, member, shelf, ID...">
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">EXP3/ALTER.JSON · OPERATION LOG</span>
+          <h2>Change History</h2>
+          <p>Every update, alteration and deletion performed by this server, newest first.</p>
+        </div>
+      </div>
+
+      <div id="logGrid" class="change-grid"></div>
+    </section>
+
+    <footer>
+      <span><b>Library Resource Desk</b> · Experiment 3 · Express.js CRUD console</span>
+      <span id="syncLabel">Ready</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
